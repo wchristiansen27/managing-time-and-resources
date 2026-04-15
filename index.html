@@ -173,7 +173,7 @@ const trace = {
   x: data.map(d => d.short),
   y: data.map(d => d.value),
   type: 'bar',
-
+  showlegend: false,
   marker: {
     color: data.map(d =>
       d.type === "Agree" ? "#0071BD" : "#6FA8DC"
@@ -190,20 +190,45 @@ const trace = {
   textposition: 'auto',
 
   hovertemplate:
-    "<b>%{x}</b><br><br>" +
+    "<b>%{x}</b><br>" +
+    "<span style='color:#999;'>────────────</span><br><br>" +
     "%{customdata[0]}<br><br>" +
     "<b>%{y}% %{customdata[1]}</b><br>" +
-    "Global average: %{customdata[2]}%" +
+    "<span style='color:#666;'>Global: %{customdata[2]}%</span>" +
     "<extra></extra>"
 };
+const globalTrace = {
+  x: data.map(d => d.short),
+  y: data.map(d => d.global),
+  mode: 'markers',
+  type: 'scatter',
+
+  name: 'average of all student responses to the question recorded in the Great Teaching Toolkit',
+
+  marker: {
+    color: '#888',
+    size: 20,
+    symbol: 'circle',
+opacity: 0.75 
+  },
+
+  hoverinfo: 'skip', 
+  showlegend: true  
+};
+
 const layout = {
-  title: "",
+barmode: 'group',  
+title: "",
 
   font: {
     family: "Futura LT, Arial, sans-serif",
     size: 14
   },
-
+legend: {
+  x: 0,
+  y: 1.15,
+  orientation: 'h'
+},
 hoverlabel: {
   bgcolor: "#ffffff",
   bordercolor: "#0071BD",
@@ -226,7 +251,7 @@ hoverlabel: {
 
   margin: {
     b: 180,
-    t: 60,
+    t: 100,
     l: 60,
     r: 20
   },
@@ -240,7 +265,7 @@ if (window.innerWidth < 768) {
 
   layout.margin.b = 220; // more space for labels
 }
-Plotly.newPlot('chart', [trace], layout, {responsive: true});
+Plotly.newPlot('chart', [trace, globalTrace], layout, {responsive: true});
 </script>
 
 </body>
