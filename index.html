@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Survey – 3.1 Managing time & resources</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<style>
+@media (max-width: 768px) {
+
+  h2 {
+    font-size: 22px;
+  }
+
+  body {
+    font-size: 16px;
+  }
+
+}
+
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.info-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #0071BD;
+  color: white;
+  text-align: center;
+  line-height: 18px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+width: 320px;
+  background-color: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 6px;
+  padding: 12px;
+
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 0;
+
+  font-size: 13px;
+ transition: opacity 0.25s ease, transform 0.25s ease;
+box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.tooltip-container:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0); /* slide into place */
+}
+  
+body {
+    font-family: "Futura LT", Arial, sans-serif;
+    margin: 40px;
+  }
+
+  h2 {
+  font-size: 26px;
+  margin: 0;
+  color: #0071BD;
+}
+</style>
+<body>
+
+<div style="
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+">
+
+  <div>
+    <h2 style="margin: 0;">
+      Student Survey: 3.1 Managing time & resources
+    </h2>
+  </div>
+
+  <div>
+    <img src="logo.png" style="height: 60px;">
+  </div>
+
+</div>
+
+<hr style="border: none; border-top: 3px solid #0071BD; margin-bottom: 20px;">
+
+<div style="
+  background-color: #f5f7fa;
+  border-left: 5px solid #0071BD;
+  padding: 15px 20px;
+  margin-bottom: 25px;
+  max-width: 1200px;
+">
+
+  <strong>Questions to consider about these data:</strong>
+  <ul style="margin-top: 10px;">
+    <li>What stands out to you? (Are there any patterns, surprises, or inconsistencies?)</li>
+    <li>How might this differ from the teacher’s own perception? Why? (What might a teacher think is happening here, and why might students experience it differently?)</li>
+    <li>What would you want to explore or improve next? (What questions would you ask, or what actions might you take?)</li>    
+  </ul>
+
+</div>
+
+<div style="margin-bottom: 15px;">
+
+  <div class="tooltip-container">
+
+    <span class="info-icon">i</span>
+
+    <div class="tooltip-text">
+      This sample data has been taken from the student survey for Element 3.1 Managing time and resources and shows student responses to questions about classroom routines, time use, and behaviour. Bars represent the percentage of students who agreed (blue) or disagreed (lighter blue) with each statement (Percentage Student Endorsement). Hover over a bar to see the full question and how results compare to the global average of all responses to this question submitted in the Great Teaching Toolkit. Please note that the global average figures are correct as of April 2026. 
+    </div>
+
+  </div>
+
+  <span style="margin-left: 8px; font-size: 13px; color: #555;">
+    What am I looking at?
+  </span>
+
+</div>
+
+<div id="chart" style="width:100%; height:70vh;"></div>
+
+<script>
+
+const data = [
+ {short:"Equipment ready", question:"The equipment in this class is always ready to use so we can start learning quickly", value:75, type:"Agree", global:74},
+  {short:"On-task learning", question:"Our class stays busy and doesn't waste time", value:75, type:"Agree", global:43},
+  {short:"Student behaviour", question:"My classmates behave the way my teacher wants them to", value:83, type:"Agree", global:46},
+  {short:"Clear expectations", question:"We always understand clearly what our teacher wants us to do", value:100, type:"Agree", global:68},
+  {short:"Attention signal", question:"In this class our teacher has a particular signal for getting students' attention", value:67, type:"Agree", global:49},
+  {short:"Smooth transitions", question:"We usually move quickly from one activity to the next", value:58, type:"Agree", global:56},
+  {short:"Established routines", question:"There are clear routines in this class which help us save time", value:92, type:"Agree", global:50},
+  {short:"Clear instructions", question:"My teacher's instructions are easy to understand", value:83, type:"Agree", global:75},
+  {short:"Time clarity", question:"In this class, we know how long we have to do each task", value:83, type:"Agree", global:62},
+  {short:"Efficient pack-up", question:"We usually pack up just in time for the lesson to end", value:75, type:"Agree", global:73},
+  {short:"Loud talking", question:"There is constant loud talking in class", value:83, type:"Disagree", global:68},
+  {short:"Out of control noise", question:"It is often loud and out of control during lessons", value:100, type:"Disagree", global:71},
+  {short:"Slow lesson start", question:"At the beginning of a lesson, our teacher sometimes has to wait for a long time until the class calms down", value:83, type:"Disagree", global:55},
+  {short:"Time wasted", question:"Sometimes time is wasted in class", value:75, type:"Disagree", global:52},
+  {short:"Slow to start work", question:"In class it usually takes a very long time until everyone is ready to work", value:75, type:"Disagree", global:76},
+  {short:"Resource delays", question:"Sometimes a lot of time is spent on making sure everyone has something to write with", value:75, type:"Disagree", global:68}
+];
+
+// Convert to "positive score"
+const positive = data.map(d => d.value);
+
+// Colour coding
+const colors = positive.map(v =>
+  v >= 85 ? "#2ca02c" :   // green
+  v >= 70 ? "#ff7f0e" :   // orange
+             "#d62728"    // red
+);
+
+// Build chart
+const agreeData = data.filter(d => d.type === "Agree");
+const disagreeData = data.filter(d => d.type === "Disagree");
+
+const trace = {
+  x: data.map(d => d.short),
+  y: data.map(d => d.value),
+  type: 'bar',
+
+  marker: {
+    color: data.map(d =>
+      d.type === "Agree" ? "#0071BD" : "#6FA8DC"
+    )
+  },
+
+  customdata: data.map(d => [
+    d.question,
+    d.type,
+    d.global
+  ]),
+
+  text: data.map(d => d.value + "%"),
+  textposition: 'auto',
+
+  hovertemplate:
+    "<b>%{x}</b><br><br>" +
+    "%{customdata[0]}<br><br>" +
+    "<b>%{y}% %{customdata[1]}</b><br>" +
+    "Global average: %{customdata[2]}%" +
+    "<extra></extra>"
+};
+const layout = {
+  title: "",
+
+  font: {
+    family: "Futura LT, Arial, sans-serif",
+    size: 14
+  },
+
+hoverlabel: {
+  bgcolor: "#ffffff",
+  bordercolor: "#0071BD",
+  font: {
+    family: "Futura LT, Arial, sans-serif",
+    size: 16,
+    color: "#333"
+  },
+  align: "left"
+},
+
+  yaxis: {
+    title: "% Student Endorsement",
+    range: [0, 100]
+  },
+
+  xaxis: {
+    tickangle: -45
+  },
+
+  margin: {
+    b: 180,
+    t: 60,
+    l: 60,
+    r: 20
+  },
+
+  };
+if (window.innerWidth < 768) {
+  layout.font.size = 16;
+
+  layout.yaxis.titlefont = { size: 16 };
+  layout.xaxis.tickfont = { size: 12 };
+
+  layout.margin.b = 220; // more space for labels
+}
+Plotly.newPlot('chart', [trace], layout, {responsive: true});
+</script>
+
+</body>
+</html>
