@@ -121,7 +121,7 @@ body {
     <span class="info-icon">i</span>
 
     <div class="tooltip-text">
-      This sample data has been taken from the student survey for Element 3.1 Managing time and resources and shows student responses to questions about classroom routines, time use, and behaviour. Bars represent the percentage of students who agreed (blue) or disagreed (lighter blue) with each statement (Percentage Student Endorsement). The grey markers show the GTT benchmark, which represents the average of all student responses to this question submitted through the Great Teaching Toolkit (GTT). Hover over a bar to see the full question and detailed values. Please note that benchmark figures are correct as of April 2026. 
+      This sample data has been taken from the student survey for Element 3.1 Managing time and resources and shows student responses to questions about classroom routines, time use, and behaviour. Bars represent the percentage of students who agreed (blue) or disagreed (lighter blue) with each statement (Percentage Student Endorsement). The grey markers show the GTT average, which represents the average of all student responses to this question submitted through the Great Teaching Toolkit (GTT). Hover over a bar to see the full question and detailed values. Please note that benchmark figures are correct as of April 2026. 
     </div>
 
   </div>
@@ -194,7 +194,7 @@ const trace = {
     "<span style='color:#999;'>────────────</span><br><br>" +
     "%{customdata[0]}<br><br>" +
     "<b>%{y}% %{customdata[1]}</b><br>" +
-    "<span style='color:#666;'>GTT benchmark: %{customdata[2]}%</span>" +
+    "<span style='color:#666;'>GTT average: %{customdata[2]}%</span>" +
     "<extra></extra>"
 };
 const globalTrace = {
@@ -203,7 +203,7 @@ const globalTrace = {
   mode: 'markers',
   type: 'scatter',
 
-  name: 'GTT benchmark',
+  name: 'GTT average',
 
   marker: {
     color: '#888',
